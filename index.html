@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Жүректен Жүрекке — Формасы және Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- FLOATING PARTICLES (фон) -->
+<div class="particles"></div>
+
+<!-- MAIN LAYOUT -->
+<div class="app-wrap">
+
+  <!-- FORM CARD -->
+  <div class="center" id="formScreen">
+    <div class="card" id="card3d">
+      <h1 class="title">Өтініш жіберу</h1>
+      <p class="subtitle">Өзіңіздің мәліметіңізді толтырыңыз</p>
+
+      <div class="group">
+        <label>Аты</label>
+        <input id="fname" type="text" placeholder="Атыңыз">
+      </div>
+
+      <div class="group">
+        <label>Фамилия</label>
+        <input id="lname" type="text" placeholder="Фамилияңыз">
+      </div>
+
+      <div class="group">
+        <label>Телефон нөмірі</label>
+        <input id="phone" type="text" placeholder="+7 777 777 7777">
+      </div>
+
+      <div class="group">
+        <label>Мақсаты</label>
+        <select id="goal">
+          <option value="">Таңдаңыз…</option>
+          <option>Көмек беру</option>
+          <option>Көмек алу</option>
+          <option>Қайырымдылыққа қосылу</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label>Қосымша ақпарат</label>
+        <textarea id="message" placeholder="Толық ақпарат"></textarea>
+      </div>
+
+      <button class="btn" id="sendBtn">
+        <span class="btn-light"></span>
+        <span class="btn-text">Жіберу</span>
+      </button>
+
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (главная меню) — бастапқыда жасырылған -->
+  <div id="dashboard" class="dashboard hidden">
+    <header class="dash-header">
+      <div class="dash-left">
+        <div class="logo">Жүректен жүрекке</div>
+      </div>
+      <nav class="dash-nav">
+        <button data-tab="profile" class="tab-btn active">Жеке кабинет</button>
+        <button data-tab="achievements" class="tab-btn">Жетістіктер</button>
+        <button data-tab="ranking" class="tab-btn">Рейтинг</button>
+        <button data-tab="hours" class="tab-btn">Жалпы сағат</button>
+        <button data-tab="log" class="tab-btn">Журнал</button>
+        <button data-tab="admin" class="tab-btn">Админ-панель</button>
+      </nav>
+      <div class="dash-right">
+        <button id="backToForm" class="small">Формаға оралу</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <!-- PROFILE -->
+      <section class="tab-panel" id="profilePanel">
+        <h2>Жеке кабинет</h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Пайдаланушылар</h3>
+            <input id="searchUser" placeholder="Іздеу...">
+            <ul id="usersList" class="users-list"></ul>
+          </div>
+          <div class="panel">
+            <h3>Пайдаланушыны өңдеу</h3>
+            <input id="editId" type="hidden">
+            <label>Аты</label><input id="editName">
+            <label>Фамилия</label><input id="editLName">
+            <label>Телефон</label><input id="editPhone">
+            <label>Мақсаты</label><input id="editGoal">
+            <label>Сағаттар</label><input id="editHours" type="number" step="0.5">
+            <div class="form-row">
+              <button id="saveUser" class="primary">Сақтау</button>
+              <button id="deleteUser" class="danger">Жою</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section class="tab-panel hidden" id="achievementsPanel">
+        <h2>Жетістіктер</h2>
+        <div class="panel">
+          <h3>Жетістік қосу</h3>
+          <select id="achUserSelect"></select>
+          <input id="achTitle" placeholder="Жетістіктің атауы">
+          <button id="addAch" class="primary">Қосу</button>
+        </div>
+        <div id="achListArea"></div>
+      </section>
+
+      <!-- RANKING -->
+      <section class="tab-panel hidden" id="rankingPanel">
+        <h2>Рейтинг және Top-5</h2>
+        <div class="panel">
+          <h3>Top 5</h3>
+          <ol id="topList" class="top-list"></ol>
+        </div>
+        <div class="panel">
+          <h3>Барлығының тізімі</h3>
+          <table id="rankingTable" class="table"><thead><tr><th>#</th><th>Аты</th><th>Топ/Мақсаты</th><th>Сағат</th></tr></thead><tbody></tbody></table>
+        </div>
+      </section>
+
+      <!-- HOURS -->
+      <section class="tab-panel hidden" id="hoursPanel">
+        <h2>Жалпы көмек көрсеткен сағаттар</h2>
+        <div class="panel">
+          <select id="hoursUserSelect"></select>
+          <input id="hoursInput" type="number" step="0.5" placeholder="Сағат қосу (мыс: 1.5)">
+          <button id="addHoursBtn" class="primary">Қосу</button>
+        </div>
+        <div id="hoursLogArea"></div>
+      </section>
+
+      <!-- LOG -->
+      <section class="tab-panel hidden" id="logPanel">
+        <h2>Журнал (лог)</h2>
+        <div class="panel" id="logArea"></div>
+      </section>
+
+      <!-- ADMIN -->
+      <section class="tab-panel hidden" id="adminPanel">
+        <h2>Админ-панель</h2>
+        <div class="panel">
+          <button id="exportCSV" class="small">Export CSV</button>
+          <button id="clearAll" class="danger">Барлығын жою</button>
+          <input type="file" id="importFile" class="small" />
+        </div>
+        <div id="adminList"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- POPUPS -->
+<div id="popupSuccess" class="popup"><div class="popup-box"><h2>✔ Мәлімет сақталды!</h2><p>Сіздің өтінішіңіз қабылданды.</p><button onclick="closePopup()">OK</button></div></div>
+<div id="popupError" class="popup"><div class="popup-box error-box"><h2>❌ Қате!</h2><p>Интернетті тексеріңіз немесе қайта көріңіз.</p><button onclick="closePopup()">OK</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
